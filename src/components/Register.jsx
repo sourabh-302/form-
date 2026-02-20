@@ -14,6 +14,8 @@ export default function Register() {
   });
 
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (e) => {
     if (e.target.name === "image") {
@@ -82,11 +84,17 @@ export default function Register() {
             onChange={handleChange}
             required
           />
-
+ 
           <div className="relative">
             <label className="flex items-center justify-between w-full px-4 py-2 rounded-full bg-gray-100 cursor-pointer">
-              <span className={`text-sm ${formData.image ? "text-black" : "text-gray-400"}`}>
-                {formData.image ? "Photo Uploaded" : "Upload Profile Photo"}
+              <span
+                className={`text-sm ${
+                  formData.image ? "text-black" : "text-gray-400"
+                }`}
+              >
+                {formData.image
+                  ? "Photo Uploaded ✓"
+                  : "Upload Profile Photo"}
               </span>
 
               <div className="bg-[rgba(17,45,73,1)] p-2 rounded-full">
@@ -99,7 +107,11 @@ export default function Register() {
                     stroke="currentColor"
                     strokeWidth={2}
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                 ) : (
                   <svg
@@ -110,7 +122,11 @@ export default function Register() {
                     stroke="currentColor"
                     strokeWidth={2}
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V3m0 0l-3 3m3-3l3 3" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V3m0 0l-3 3m3-3l3 3"
+                    />
                   </svg>
                 )}
               </div>
@@ -126,23 +142,45 @@ export default function Register() {
             />
           </div>
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            className="w-full px-4 py-2 rounded-full bg-gray-100 outline-none"
-            onChange={handleChange}
-            required
-          />
+   
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Password"
+              className="w-full px-4 py-2 pr-16 rounded-full bg-gray-100 outline-none"
+              onChange={handleChange}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-4 top-2 text-sm text-[rgba(17,45,73,1)] font-medium"
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
 
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Confirm Password"
-            className="w-full px-4 py-2 rounded-full bg-gray-100 outline-none"
-            onChange={handleChange}
-            required
-          />
+       
+          <div className="relative">
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              className="w-full px-4 py-2 pr-16 rounded-full bg-gray-100 outline-none"
+              onChange={handleChange}
+              required
+            />
+            <button
+              type="button"
+              onClick={() =>
+                setShowConfirmPassword(!showConfirmPassword)
+              }
+              className="absolute right-4 top-2 text-sm text-[rgba(17,45,73,1)] font-medium"
+            >
+              {showConfirmPassword ? "Hide" : "Show"}
+            </button>
+          </div>
 
           <button
             type="submit"
@@ -151,7 +189,6 @@ export default function Register() {
             Sign up
           </button>
 
-           
           <p className="text-center text-sm mt-4 text-gray-600">
             Already a member?{" "}
             <Link
